@@ -2,22 +2,19 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jira Card - ToDo</title>
     <link rel="stylesheet" href="style.css">
+    <title>Jira Style Task Manager</title>
 </head>
 <body>
-
     <div class="jira-card">
-        <h2>Que quieres hacer?</h2>
+        <h3>Backlog de Desarrollo</h3>
         <div class="input-group">
-            <input type="text" id="taskInput" placeholder="¿Qué hay por hacer?">
-            <button id="addTaskBtn">Crear</button>
+            <input type="text" id="taskInput" placeholder="Añadir una tarea...">
+            <button id="addBtn" class="btn-add">Crear</button>
         </div>
-        <ul id="taskList">
-            </ul>
+        <ul id="taskList" class="task-list"></ul>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,89 +1,126 @@
-/* style.css */
+:root {
+    --jira-blue: #0052cc;
+    --jira-blue-hover: #0047b3;
+    --jira-bg: #f4f5f7;
+    --jira-border: #dfe1e6;
+    --jira-text: #172b4d;
+    --jira-text-subtle: #5e6c84;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--jira-blue);
     display: flex;
     justify-content: center;
-    padding-top: 50px;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
 }
 
 .jira-card {
-    background-color: white;
+    background: #ffffff;
+    width: 400px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    padding: 20px;
-    width: 350px;
+    padding: 24px;
+    color: var(--jira-text);
 }
 
-.jira-card h2 {
+.jira-card h3 {
     margin-top: 0;
-    color: #172b4d;
-    font-size: 18px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--jira-text);
 }
 
 .input-group {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 24px;
 }
 
-input {
+#taskInput {
     flex: 1;
-    padding: 8px;
-    border: 2px solid #dfe1e6;
+    padding: 8px 12px;
+    border: 2px solid var(--jira-border);
     border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    background-color: #fafbfc;
+}
+
+#taskInput:focus {
     outline: none;
+    border-color: var(--jira-blue);
+    background-color: #ffffff;
 }
 
-input:focus {
-    border-color: #4c9aff;
-}
-
-button {
-    background-color: #0052cc;
+.btn-add {
+    background-color: var(--jira-blue);
     color: white;
     border: none;
     border-radius: 4px;
-    padding: 8px 12px;
+    padding: 0 16px;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: bold;
+    transition: background-color 0.2s;
 }
 
-button:hover {
-    background-color: #0047b3;
+.btn-add:hover {
+    background-color: var(--jira-blue-hover);
 }
 
-ul {
-    list-style-type: none;
+.task-list {
+    list-style: none;
     padding: 0;
     margin: 0;
 }
 
-li {
-    background-color: #fff;
-    border: 1px solid #dfe1e6;
-    margin-bottom: 8px;
-    padding: 10px;
-    border-radius: 4px;
+.task-item {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-}
-
-li span {
-    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--jira-border);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    transition: background-color 0.2s, box-shadow 0.2s;
     cursor: pointer;
-    word-break: break-all;
 }
 
-/* Clase para marcar como completado */
-.completed {
+.task-item:hover {
+    background-color: var(--jira-bg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-item span {
+    flex: 1;
+    word-break: break-word;
+    font-size: 14px;
+}
+
+.task-item.completed span {
     text-decoration: line-through;
-    color: #7a869a;
+    color: var(--jira-text-subtle);
 }
 
-.btn-edit { background-color: #ff991f; }
-.btn-edit:hover { background-color: #e28719; }
+.actions {
+    display: flex;
+    gap: 6px;
+}
 
-.btn-delete { background-color: #de350b; }
-.btn-delete:hover { background-color: #bf2b08; }
+.actions button {
+    border: none;
+    background: transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 4px 8px;
+    color: var(--jira-text-subtle);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-edit:hover { background-color: #e6f0ff; color: var(--jira-blue); }
+.btn-delete:hover { background-color: #ffebe6; color: #de350b; }
